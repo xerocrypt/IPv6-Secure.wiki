@@ -22,6 +22,7 @@ The following imports are required for implementing the concept as a Python scri
 
 New addresses are generated from a current IPv6 address and a session key that might be shared between peers. These might be read from an application database and/or network interface.
 
+
 `selfAddress = '3ffe:1900:4545:0003:0200:f8ff:fe21:67cf'`
 
 `selfKey = 'mypassword123'`
@@ -32,9 +33,11 @@ New addresses are generated from a current IPv6 address and a session key that m
 
 `currentTime = strftime("%H%M")`
 
+
 In order to get the current address, we require a networking/NIC module that enables us to select the network interface to read from. I’m most of the way through coding a C# version of the client, using _System.Net.NetworkInformation_ to populate a drop-down list of interfaces.
 
 Using the _netaddr_ and _pprint_ modules, an address can be formatted as a hexadecimal string – basically to get the digits without the octet delimiters. The line ‘_selfAddressToHex[2:]_‘ removes the ‘_0x_‘ characters from the output.
+
 
 `ip = IPAddress(0, 6)`
 
@@ -44,7 +47,9 @@ Using the _netaddr_ and _pprint_ modules, an address can be formatted as a hexad
 
 `selfAddressString = selfAddressToHex[2:]`
 
+
 Then a SHA256 fingerprint is generated with [_sessionKey+HHMM_] as inputs.
+
 
 `hashInput = (selfKey + currentTime)`
 
@@ -56,7 +61,9 @@ Then a SHA256 fingerprint is generated with [_sessionKey+HHMM_] as inputs.
 
 `print('SHA256 Fingerprint: ' + hashedValueString)`
 
+
 Now we can substitute the last eight bytes of the current IP address with the last eight bytes of the SHA256 value to generate a new address:
+
 
 `final32 = hashedValueString[56:64]`
 
@@ -64,10 +71,13 @@ Now we can substitute the last eight bytes of the current IP address with the la
 
 `newAddressString = selfAddressString.replace(selfAddressString[24:32], final32)`
 
+
 Finally, reformat the hex string as a valid IPv6 address by adding the delimiters between octets:
+
 
 `newAddress = ':'.join([newAddressString[i:i+4] for i in range(0, len(newAddressString), 4)])`
 
 `print('New Address: ' + newAddress)`
+
 
 We can later write _newAddress_ back to the application database as ‘_currentAddress_’, and have something that triggers this part of the application every 15 minutes. There are other things I’d like to build on this, namely components for setting newAddress as the local IP address, and messaging between two clients running the script.
