@@ -1,6 +1,6 @@
 While it's more efficient to encrypt the actual messaging between clients using symmetric encryption, it's necessary to first communicate the session key (the [Secret Address Generation Algorithm](https://xerocrypt.wordpress.com/2017/06/11/an-ipv6-secret-address-generation-algorithm/) code) for this using an asymmetric cipher. The options we have for doing this with Python are PyCrypto, ncrypt and Python-RSA.
 
-The difference between this and other examples I've published in the past is that the RSA keys and the data to be encrypted are stored in an SQLite3 application database. Therefore, the program should provide the following operations:
+The difference between this and other examples I've published in the past is that the RSA keys and the data to be encrypted are stored in an [SQLite3 application database](https://github.com/xerocrypt/IPv6-Secure/wiki/SQLite3-Python). Therefore, the program should provide the following operations:
 
 * getKeysFromDB() -Get RSA keys from database
 * genLocalKeys() - Generate client RSA keys
